@@ -1,12 +1,11 @@
-# LogTrail Streamlit deployment
+# LogTrail
 
-A Streamlit interface for analyzing SSH and web authentication logs. The sample logs in `data/` are synthetic. Uploaded evidence and generated reports are stored in temporary folders scoped to each browser session.
+LogTrail analyzes SSH and web authentication logs. The sample logs in `data/` are synthetic. Uploaded evidence and generated reports use temporary folders scoped to each browser session.
 
-## Deploy on Streamlit Community Cloud
+## Deploy on Render
 
-1. Upload the contents of this folder to a GitHub repository.
-2. At https://share.streamlit.io, choose **Create app**.
-3. Select the repository and its `main` branch.
-4. Set the app file to `gui.py`, then deploy.
+1. Create a new Blueprint on Render and connect the private GitHub repository `logtrail-streamlit`.
+2. Install Render's GitHub App with access limited to this repository.
+3. Render reads `render.yaml` and builds the free Python web service.
 
-The application URL appears after Streamlit finishes building the app. This bundle intentionally excludes local uploads, generated reports, virtual environments, and large archive files.
+The free service sleeps after 15 minutes without traffic and uses ephemeral storage. Uploaded files and generated reports are temporary.
